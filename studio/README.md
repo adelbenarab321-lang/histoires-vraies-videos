@@ -29,9 +29,11 @@ Vidéos verticales 1080×1920 en 3D (three.js dans Chromium), musique et bruitag
   - Version vraie : une vraie ville, faits vérifiés comme d'habitude ; la légende dit « Histoire vraie » et nomme la ville.
   - Version inventée : une seule règle, un personnage qui la brise, une chute ; rien de violent. La légende contient « (histoire inventée) » et #fiction, jamais #histoirevraie. Ne jamais mélanger de l'inventé dans une histoire vraie.
 - Options ajoutées : `ville` → `socle` (socle de statue, acteur avec `y:.5`) ; `pont` → `sans` (sans la baguette) ; `plage` → `vide` (sans galets ni pierre) ; `route` → `px` (position du panneau, -0.55 pour qu'il soit entier à l'écran).
+- Lot 5 : nouveaux décors `mine` (galerie de mine ; options `noir`, `foret` + `t0` = foret qui perce le plafond, `maison` = maison creusée dans la roche, `eglise`) et `atacama` (désert sans arbres ; options `forage`, `camp`, `drapeaux` (Chili), `capsule` + `t0`/`tc`, `tas` = tas de terre, `cheminees`, `panneau`/`px`, `seed`). `grande_salle` → `repas` (table centrale garnie), `pourri` (plats gâtés + mouches).
 - Les nombres s'écrivent sans espace dans `txt` (« 1300 km »), sinon ils sont coupés en fin de ligne.
 
 ## Voix du narrateur (depuis le 1er janvier 2027 : Adel veut du son, gratuit et bon)
+- sherpa-onnx doit rester en version 1.x (`pip install "sherpa-onnx<2"`) : la 2.0 ne lit plus le français sans lexique (« phoneme_codepoints is empty »). `voix.py` installe la bonne version.
 - Chaque vidéo est lue par une voix gratuite : Piper `fr_FR-tom-medium`, un modèle libre téléchargé depuis GitHub au premier rendu (`pip install sherpa-onnx soundfile` se fait tout seul). Aucun crédit ElevenLabs.
 - `rendu.mjs` appelle `voix.py`, allonge chaque scène à la durée de sa phrase et `son.py` baisse la musique sous la voix. `voix:false` sur une vidéo pour la couper, `vitesse` pour le débit (1.05 par défaut).
 - La voix lit `txt`. Mettre `voix:"…"` sur une scène pour dire autre chose que le texte affiché : nom étranger, chiffre ambigu, phrase trop sèche (« Elsie reste. Seule » → « Elsie reste, toute seule. »).

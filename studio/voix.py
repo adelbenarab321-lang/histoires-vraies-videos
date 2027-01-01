@@ -4,7 +4,7 @@ import sys,os,re,json,subprocess,numpy as np
 SR=44100
 EQ="highpass=f=70,equalizer=f=180:t=q:w=1:g=3,equalizer=f=3500:t=q:w=1:g=2,acompressor=threshold=-18dB:ratio=3"
 # Prononciations à corriger (vérifiées avec le phonémiseur). Ajouter ici les noms propres mal lus.
-DIRE=[(r"longyearbyen","longue-yirbiène"),(r"monowi","monowaï"),(r"nebraska","nébraska"),(r"\b21 ?h\b","vingt et une heures"),(r"\b1 ?h\b","une heure"),(r"les chats aussi","les chats, aussi,"),(r"\belsie\b","elsi"),(r"\brudy\b","roudi"),(r"\bkm\b","kilomètres"),(r"(\d+) ?h\b",r"\1 heures"),(r"\bhp\b","harry potter"),(r"\bharry\b","ari"),(r"\bpotter\b","potteur"),(r"\bgrint\b","grinnte"),(r"kanakuri","kanakouri"),(r"\bron\b","ronne"),(r"oregon","orégon")]
+DIRE=[(r"longyearbyen","longue-yirbiène"),(r"monowi","monowaï"),(r"nebraska","nébraska"),(r"\b21 ?h\b","vingt et une heures"),(r"\b1 ?h\b","une heure"),(r"les chats aussi","les chats, aussi,"),(r"\belsie\b","elsi"),(r"\brudy\b","roudi"),(r"\bkm\b","kilomètres"),(r"(\d+) ?h\b",r"\1 heures"),(r"\bhp\b","harry potter"),(r"\bharry\b","ari"),(r"\bpotter\b","potteur"),(r"\bgrint\b","grinnte"),(r"kanakuri","kanakouri"),(r"\bron\b","ronne"),(r"oregon","orégon"),(r"coober pedy","koubeur pédi"),(r"flitwick","flitouik")]
 def modele():
     nom="vits-piper-fr_FR-tom-medium"
     for d in [os.environ.get("VOIX_DIR",""),os.path.expanduser("~/voices/"+nom),"/home/claude/voices/"+nom,os.path.join(os.path.dirname(os.path.abspath(__file__)),".voix",nom)]:
@@ -28,7 +28,7 @@ if __name__=="__main__":
         sys.exit()
     try:import sherpa_onnx,soundfile as sf
     except ImportError:
-        subprocess.run([sys.executable,"-m","pip","install","-q","--break-system-packages","sherpa-onnx","soundfile"],check=True);import sherpa_onnx,soundfile as sf
+        subprocess.run([sys.executable,"-m","pip","install","-q","--break-system-packages","sherpa-onnx<2","soundfile"],check=True);import sherpa_onnx,soundfile as sf
     d=modele();tts=sherpa_onnx.OfflineTts(sherpa_onnx.OfflineTtsConfig(model=sherpa_onnx.OfflineTtsModelConfig(vits=sherpa_onnx.OfflineTtsVitsModelConfig(model=f"{d}/fr_FR-tom-medium.onnx",lexicon="",tokens=f"{d}/tokens.txt",data_dir=f"{d}/espeak-ng-data"),provider="cpu",num_threads=2)))
     du=[]
     for k,l in enumerate(J["lignes"]):
