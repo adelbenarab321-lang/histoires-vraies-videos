@@ -118,9 +118,15 @@ for i,b in enumerate(J['beats']):
     if i:put(fx,sfx('whoosh',1),b['t0']-.12,.55)
     put(fx,sfx('pop',1),b['t0']+.04,.5)
     for n,o in b['sfx']:put(fx,sfx(n,b['d']-o),b['t0']+o,.85)
-    if b['say']:
+    if b['say'] and not b.get('vd'):
         for q in np.arange(b['t0']+.3,b['t0']+b['d']*.7,.105):t=T(.075);f=R.choice([330,370,415,440,494]);put(fx,filt(np.sign(np.sin(2*np.pi*f*t)),1800)*np.sin(np.pi*t/.075),q,.16)
 ir=bruit(1.6)*np.exp(-T(1.6)*3.8);ir/=np.sqrt((ir**2).sum());wet=fftconvolve(mus,ir)[:len(mus)]
 mus=(mus*.8+wet*.35);mus/=np.abs(mus).max()+1e-9;rms=np.sqrt((mus[:N]**2).mean());mus*=.105/rms
-x=np.tanh((mus+fx*.55)[:N]*1.15);x*=.89/max(.89,np.abs(x).max());f=int(.6*SR);x[-f:]*=np.linspace(1,.0,f)**.7
+vx=np.zeros(len(mus));duck=np.ones(len(mus))
+for k,b in enumerate(J['beats']):
+    if b.get('vd'):
+        import soundfile as sf
+        s,_=sf.read(f"out/voix/{J['id']}_{k}.wav",dtype='float64');i=int((b['t0']+.22)*SR);put(vx,s,b['t0']+.22);duck[max(0,i-int(.1*SR)):i+len(s)+int(.15*SR)]=.36
+if vx.any():k=int(.12*SR);duck=np.convolve(duck,np.ones(k)/k,mode='same')
+x=np.tanh((mus*duck+fx*.55*(.55+.45*duck)+vx*1.25)[:N]*1.15);x*=.89/max(.89,np.abs(x).max());f=int(.6*SR);x[-f:]*=np.linspace(1,.0,f)**.7
 d=int(.012*SR);st=np.stack([x,np.concatenate([np.zeros(d),x[:-d]])*.35+x*.65],1);wavfile.write(sys.argv[2],SR,(st*32000).astype(np.int16))

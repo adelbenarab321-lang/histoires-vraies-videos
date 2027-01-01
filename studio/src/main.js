@@ -5,7 +5,7 @@ const cv=document.getElementById('c');cv.width=W;cv.height=H;const cx=cv.getCont
 const rd=new THREE.WebGLRenderer({antialias:true,preserveDrawingBuffer:true});rd.setSize(W*K,H*K,false);rd.shadowMap.enabled=true;rd.shadowMap.type=THREE.PCFShadowMap;rd.toneMapping=THREE.ACESFilmicToneMapping;rd.toneMappingExposure=1.25;
 let bas=0,V,beats,cast={},cache={},FPS=30,D;
 const words=s=>s.replace(/\*/g,'').split(/\s+/).filter(Boolean).length;
-export function timing(v){let t=0;return v.beats.map((b,i)=>{const d=b.dur||Math.max(2.3,1.05+.27*words(b.txt||'')+(b.say?.3+.12*words(b.say):0));const r={t0:t,d};t+=d;return r})}
+export function timing(v){let t=0;return v.beats.map((b,i)=>{const d=Math.max(b.dur||Math.max(2.3,1.05+.27*words(b.txt||'')+(b.say?.3+.12*words(b.say):0)),(b.vd||0)+.55);const r={t0:t,d};t+=d;return r})}
 window.timing=timing;
 function grad(a,b){const c=document.createElement('canvas');c.width=4;c.height=256;const x=c.getContext('2d');const g=x.createLinearGradient(0,0,0,256);g.addColorStop(0,a);g.addColorStop(.75,b);x.fillStyle=g;x.fillRect(0,0,4,256);const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;return t}
 function build(i){if(cache[i])return cache[i];const b=V.beats[i];const S=sets[b.set](b.opt||{});const sc=new THREE.Scene();sc.background=grad(...S.ciel);sc.fog=new THREE.Fog(S.fog[0],S.fog[1],S.fog[2]);sc.add(S.g);
