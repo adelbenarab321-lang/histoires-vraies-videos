@@ -23,6 +23,14 @@ Vidéos verticales 1080×1920 en 3D (three.js dans Chromium), musique et bruitag
 - `fx` : neige petales pluie etincelles bulles fumee confettis braises.
 - `sfx` : voir la fonction `sfx` de `son.py`.
 
+## Demandes d'Adel du 1er janvier 2027
+- Plus d'étiquette en haut des histoires en blocs : ne pas mettre `pill` (ou `pill:''`). Seules les vidéos Harry Potter gardent la leur.
+- Série « Dans cette ville… » (`videos/lot4.mjs`) : l'accroche commence par « Dans cette ville, » puis une règle ou un fait étrange, et la fin surprend.
+  - Version vraie : une vraie ville, faits vérifiés comme d'habitude ; la légende dit « Histoire vraie » et nomme la ville.
+  - Version inventée : une seule règle, un personnage qui la brise, une chute ; rien de violent. La légende contient « (histoire inventée) » et #fiction, jamais #histoirevraie. Ne jamais mélanger de l'inventé dans une histoire vraie.
+- Options ajoutées : `ville` → `socle` (socle de statue, acteur avec `y:.5`) ; `pont` → `sans` (sans la baguette) ; `plage` → `vide` (sans galets ni pierre) ; `route` → `px` (position du panneau, -0.55 pour qu'il soit entier à l'écran).
+- Les nombres s'écrivent sans espace dans `txt` (« 1300 km »), sinon ils sont coupés en fin de ligne.
+
 ## Cadrage
 Rester entre x = -1,1 et 1,1 à une distance de caméra de 5. Le texte occupe le haut (jusqu'à 4 lignes) : pas de visage ni de panneau au-dessus de y ≈ 2,6. Accroche de 12 mots au plus, 7 à 9 scènes, 20 à 30 s, question ou émotion à la fin.
 

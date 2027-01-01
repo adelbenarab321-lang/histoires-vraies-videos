@@ -1,5 +1,5 @@
 const HP={pill:'COULISSES HARRY POTTER',pcol:'#7a3fd6'};
-const BL={pill:'HISTOIRE VRAIE EN BLOCS',pcol:'#e2572b'};
+const BL={pill:'',pcol:'#e2572b'};
 const E={r:{shirt:'#2f3640',pants:'#1f242c',hair:'#3a3a3e',hat:{t:'casquette',c:'#1f6f8b'}},a1:{shirt:'#c9566b',pants:'#3a3340',hair:'#9a6a3a',style:'long',scale:.84},a2:{shirt:'#4d6fb0',pants:'#2f3850',hair:'#2a1c14',style:'meche',scale:.84},a3:{shirt:'#5a9a6b',pants:'#4a3b30',hair:'#c9622b',scale:.84},ac:{shirt:'#8a6a9a',pants:'#33304a',hair:'#777',style:'chignon'},c:{shirt:'#b5863f',pants:'#33382b',hair:'#5a4632'}};
 export default [
 {id:'hp_personnage_coupe',...HP,musique:'mystere',cast:E,beats:[

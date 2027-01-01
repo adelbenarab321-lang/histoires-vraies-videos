@@ -1,6 +1,6 @@
 // Une vidéo = {id, pill, musique, cast, beats:[{set,opt,cam,a,fx,txt,sfx,dur}]}. *mot* = mot surligné, « / » = retour à la ligne.
 const HP={pill:'COULISSES HARRY POTTER',pcol:'#7a3fd6'};
-const BL={pill:'HISTOIRE VRAIE EN BLOCS',pcol:'#e2572b'};
+const BL={pill:'',pcol:'#e2572b'};
 const equipe={t1:{shirt:'#2f3640',pants:'#1f242c',hair:'#4b2e1c',hat:{t:'casquette',c:'#c0392b'}},t2:{shirt:'#46505e',pants:'#2b313a',hair:'#1f1712',style:'chignon',skin:'#c98d62'},t3:{shirt:'#6b7a55',pants:'#33382b',hair:'#b5793f',style:'meche'},t4:{shirt:'#8b4f6b',pants:'#2b2433',hair:'#2a1a12',style:'long',skin:'#8d5b3c'}};
 export default [
 {id:'hp_bougies_vraies',...HP,musique:'mystere',cast:equipe,beats:[

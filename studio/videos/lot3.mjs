@@ -1,7 +1,7 @@
 // Lot 3 — 2 janvier 2027. Sources dans claude/test-1-mois.md.
 const HP={pill:'COULISSES HARRY POTTER',pcol:'#7a3fd6'};
 const LF={pill:'LIVRE OU FILM ?',pcol:'#7a3fd6'};
-const BL={pill:'HISTOIRE VRAIE EN BLOCS',pcol:'#e2572b'};
+const BL={pill:'',pcol:'#e2572b'};
 const S={p:[0,1.9,5.2],l:[0,1.25,0],p2:[0,1.8,4.4],l2:[0,1.2,0]};
 const PAN={p:[0,2.4,5.8],l:[0,2.2,-.5],p2:[0,2.4,5.1],l2:[0,2.2,-.5]};
 export default [

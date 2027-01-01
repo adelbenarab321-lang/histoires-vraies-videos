@@ -43,7 +43,7 @@ window.frame=(i,q=.93)=>{const t=i/FPS;let k=beats.findIndex(b=>t<b.t0+b.d);if(k
  const c=b.cam||{p:[0,2,7],l:[0,1.4,0]};const e=ease(u)*.6+u*.4;const p=c.p,p2=c.p2||p,l=c.l,l2=c.l2||l;const sh=(c.secousse||0)*Math.exp(-Math.max(0,bt-(c.ts||0))*3)*(bt>=(c.ts||0)?1:0);cam.fov=c.fov||53;cam.setViewOffset(W,H,0,-H*.1,W,H);cam.position.set(lerp(p[0],p2[0],e)+Math.sin(t*.9)*.03+Math.sin(t*61)*sh,lerp(p[1],p2[1],e)+Math.sin(t*1.2)*.03+Math.cos(t*53)*sh,lerp(p[2],p2[2],e));cam.lookAt(lerp(l[0],l2[0],e),lerp(l[1],l2[1],e),lerp(l[2],l2[2],e));cam.updateProjectionMatrix();
  rd.render(sc,cam);cx.globalAlpha=1;const pz=1+Math.max(0,.07*(1-bt/.22));cx.drawImage(rd.domElement,W/2-W/2*pz,H/2-H/2*pz,W*pz,H*pz);
  const g1=cx.createLinearGradient(0,0,0,900);g1.addColorStop(0,'rgba(8,6,18,.62)');g1.addColorStop(1,'rgba(8,6,18,0)');cx.fillStyle=g1;cx.fillRect(0,0,W,900);
- pill(b.pill||V.pill,b.pcol||V.pcol||'#b03be8',bt);if(b.txt)texte(b.txt,bt,T.d,k===0,V.hl||'#ffd22e');
+ {const ps=b.pill??V.pill;if(ps)pill(ps,b.pcol||V.pcol||'#b03be8',bt)}if(b.txt)texte(b.txt,bt,T.d,k===0,V.hl||'#ffd22e');
  for(const{a,m}of A)if(a.say){const v=new THREE.Vector3(0,m.userData.headTop+.12+(a.y||0),0).applyMatrix4(new THREE.Matrix4().makeRotationY(m.rotation.y)).add(new THREE.Vector3(m.position.x,0,m.position.z)).project(cam);bulle(a.say,(v.x+1)/2*W,(1-v.y)/2*H,bt)}
  if(k&&bt<.1){cx.globalAlpha=.55*(1-bt/.1);cx.fillStyle='#fff';cx.fillRect(0,0,W,H);cx.globalAlpha=1}
  return cv.toDataURL('image/jpeg',q).slice(23)};
