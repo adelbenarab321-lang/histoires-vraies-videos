@@ -1,6 +1,6 @@
 # Studio des vidéos « Histoires Vraies »
 
-Vidéos verticales 1080×1920 en 3D (three.js dans Chromium), musique et bruitages synthétisés. Aucun extrait, aucune voix.
+Vidéos verticales 1080×1920 en 3D (three.js dans Chromium), musique et bruitages synthétisés. Aucun extrait. Voix du narrateur gratuite (voir plus bas).
 
 ## Fabriquer une vidéo
 1. Écrire un nouveau fichier `videos/lotN.mjs` sur le modèle de `lot1.mjs` et `lot2.mjs`.
@@ -30,6 +30,13 @@ Vidéos verticales 1080×1920 en 3D (three.js dans Chromium), musique et bruitag
   - Version inventée : une seule règle, un personnage qui la brise, une chute ; rien de violent. La légende contient « (histoire inventée) » et #fiction, jamais #histoirevraie. Ne jamais mélanger de l'inventé dans une histoire vraie.
 - Options ajoutées : `ville` → `socle` (socle de statue, acteur avec `y:.5`) ; `pont` → `sans` (sans la baguette) ; `plage` → `vide` (sans galets ni pierre) ; `route` → `px` (position du panneau, -0.55 pour qu'il soit entier à l'écran).
 - Les nombres s'écrivent sans espace dans `txt` (« 1300 km »), sinon ils sont coupés en fin de ligne.
+
+## Voix du narrateur (depuis le 1er janvier 2027 : Adel veut du son, gratuit et bon)
+- Chaque vidéo est lue par une voix gratuite : Piper `fr_FR-tom-medium`, un modèle libre téléchargé depuis GitHub au premier rendu (`pip install sherpa-onnx soundfile` se fait tout seul). Aucun crédit ElevenLabs.
+- `rendu.mjs` appelle `voix.py`, allonge chaque scène à la durée de sa phrase et `son.py` baisse la musique sous la voix. `voix:false` sur une vidéo pour la couper, `vitesse` pour le débit (1.05 par défaut).
+- La voix lit `txt`. Mettre `voix:"…"` sur une scène pour dire autre chose que le texte affiché : nom étranger, chiffre ambigu, phrase trop sèche (« Elsie reste. Seule » → « Elsie reste, toute seule. »).
+- Prononciation : corriger les noms dans la table `DIRE` de `voix.py`, écrits à la française (potteur, grinnte, orégon). `python3 voix.py out/ID_voix.json --texte` montre le texte lu. Un nom qui résiste (Newsround) : le contourner avec `voix:`.
+- Contrôle : après le rendu, chaque fichier `out/voix/ID_k.wav` doit durer environ 1 s pour 16 à 19 caractères ; beaucoup plus court = phrase coupée, à refaire.
 
 ## Cadrage
 Rester entre x = -1,1 et 1,1 à une distance de caméra de 5. Le texte occupe le haut (jusqu'à 4 lignes) : pas de visage ni de panneau au-dessus de y ≈ 2,6. Accroche de 12 mots au plus, 7 à 9 scènes, 20 à 30 s, question ou émotion à la fin.

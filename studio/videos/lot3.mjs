@@ -17,7 +17,7 @@ export default [
 ]},
 {id:'hp_audition_rap',...HP,musique:'joyeux',cast:{k:{shirt:'#5a9a6b',pants:'#4a3b30',hair:'#c9622b',scale:.84},k2:{shirt:'#b05a8a',pants:'#4a3b30',hair:'#c9622b',style:'chignon',scale:.84},n:{shirt:'#2f3640',pants:'#1f242c',hair:'#3a3a3e',style:'long'}},beats:[
  {set:'chambre',txt:'Pour avoir son rôle, cet acteur a envoyé… un *RAP* 🎤😂',cam:{p:[.5,2,5],l:[0,1.1,0],p2:[0,1.8,4],l2:[0,1.1,0]},a:[{id:'k',at:[0,.3],act:'danse',face:'rire'}],sfx:[['tambour',.1],['tambour',.6],['tambour',1.1]],dur:3.2},
- {set:'studio',opt:{camera:0,pancarte:'CHERCHE\nJEUNES ACTEURS',pbg:'#ffd35c'},txt:'L\'émission anglaise *Newsround* lance un appel aux enfants 📺',cam:PAN,a:[{id:'n',at:[0,.3],act:'pointe',face:'joie',dir:.3}],sfx:[['ding',.4]]},
+ {set:'studio',opt:{camera:0,pancarte:'CHERCHE\nJEUNES ACTEURS',pbg:'#ffd35c'},txt:'L\'émission anglaise *Newsround* lance un appel aux enfants 📺',voix:'Une émission anglaise pour enfants lance un appel aux jeunes acteurs.',cam:PAN,a:[{id:'n',at:[0,.3],act:'pointe',face:'joie',dir:.3}],sfx:[['ding',.4]]},
  {set:'chambre',txt:'Rupert Grint décide de *se filmer* chez lui 📼',cam:{p:[-.6,1.9,5],l:[0,1.1,0],p2:[0,1.7,4.2],l2:[0,1.1,0]},a:[{id:'k',at:[0,.3],act:'wave',face:'joie'}],sfx:[['clap',.4]]},
  {set:'chambre',txt:'D\'abord, il se déguise en sa *prof de théâtre* 😂',cam:{p:[.6,1.9,4.8],l:[0,1.1,0],p2:[0,1.7,4],l2:[0,1.1,0]},a:[{id:'k2',at:[0,.3],act:'pointe',face:'rire',dir:.3}],sfx:[['pop',.3],['rire',.9]]},
  {set:'chambre',txt:'Puis il *rappe* qui il est… et qu\'il veut le rôle 🎤',cam:{p:[0,1.8,4.6],l:[0,1.1,0],p2:[0,1.6,3.6],l2:[0,1.1,0]},a:[{id:'k',at:[0,.3],act:'danse',face:'rire'}],sfx:[['tambour',0],['tambour',.5],['tambour',1],['tambour',1.5],['tambour',2]]},
